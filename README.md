@@ -136,9 +136,9 @@ These findings provide insights into monthly rainfall variability and potential 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Algorithm09/shiroro-rainfall-trend-analysis.git
+git clone https://github.com/Algorithm09/Algorithm09-RainTrend-Time-Series.git
 
-cd shiroro-rainfall-trend-analysis
+cd Algorithm09-RainTrend-Time-Series
 ```
 
 ### 2. Install Dependencies
@@ -155,7 +155,7 @@ jupyter notebook
 
 ### 4. Run the Analysis
 
-Open `Rainfall.ipynb` and execute the notebook cells sequentially.
+Open `RainfallTrend.ipynb` and execute the notebook cells sequentially.
 
 Ensure the rainfall dataset is available at the file path specified in the notebook.
 
