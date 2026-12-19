@@ -1,48 +1,187 @@
-# Climate Trend Analysis & Predictive Modeling 🌦️
+# Shiroro Rainfall Trend Analysis Using the Mann-Kendall Test 🌧️
 
-A comprehensive time-series analysis and forecasting system designed to study climate patterns, evaluate statistical significance in long-term changes, and predict key meteorological variables (Rainfall, Minimum Temperature, and Maximum Temperature).
+A Python-based climate data analysis project focused on investigating historical rainfall patterns and identifying statistically significant monotonic trends in Shiroro, Niger State, Nigeria.
 
-This project cleans historical tabular climate datasets, checks for historical shifts using monotonic trend assessments, and structures data partitions for time-series forecasting models.
+The project applies the **Mann-Kendall non-parametric statistical test** to historical monthly rainfall observations to determine whether rainfall exhibits significant increasing or decreasing trends over time.
 
---
+Using Python's data analysis and visualization libraries, the study explores monthly rainfall behaviour, evaluates statistical significance, and provides insights into historical rainfall variability.
 
-## 🚀 Features
+---
 
-- **Data Wrangling & Normalization**: Automated extraction and structural re-indexing of noisy multi-column Excel spreadsheets into machine-learning-ready time series frames.
-- **Mann-Kendall Trend Assessment**: Employs non-parametric statistical tests (`pymannkendall`) to quantify the statistical significance ($p$-values) and direction of monthly rainfall shifts over a 40+ year timeline.
-- **Temporal Train/Validation Partitions**:
-  - **Training Interval**: 1984 – 2000
-  - **Validation Interval**: 2001 – 2023
-  - **Target Prediction Window**: 2021 – 2024
-- **Exploratory Visualizations**: Features advanced trend plots using `Seaborn` and `Matplotlib` to identify anomalous climate fluctuations.
+## 🎯 Project Objectives
+
+- Analyze historical rainfall data from Shiroro.
+- Investigate monthly rainfall patterns across the study period.
+- Identify statistically significant increasing or decreasing rainfall trends.
+- Apply the Mann-Kendall non-parametric statistical test to all 12 calendar months.
+- Evaluate trend significance using p-values and Z-statistics.
+- Visualize historical rainfall behaviour and statistical findings.
+- Explore the implications of rainfall trends for agricultural and water resource management.
+
+---
+
+## 🚀 Key Features
+
+- **Data Cleaning & Preprocessing:** Automated extraction, cleaning, restructuring, and normalization of historical rainfall data from Excel spreadsheets.
+- **Exploratory Data Analysis (EDA):** Investigated historical rainfall variations and monthly patterns using statistical visualizations.
+- **Mann-Kendall Trend Analysis:** Applied the non-parametric Mann-Kendall test independently to all 12 months.
+- **Statistical Significance Testing:** Evaluated trend significance using p-values and standardized Z-statistics at a 5% significance level.
+- **Trend Identification:** Classified monthly rainfall trends according to their direction and statistical significance.
+- **Data Visualization:** Used Matplotlib and Seaborn to communicate rainfall patterns and statistical results.
+
+---
+
+## 📊 Dataset Overview
+
+The project uses historical monthly rainfall data from Shiroro, Niger State, Nigeria.
+
+| Dataset Property | Description |
+|---|---|
+| Study Area | Shiroro, Niger State, Nigeria |
+| Climate Variable | Rainfall |
+| Temporal Resolution | Monthly |
+| Original Data Structure | Annual records with 12 monthly columns |
+| Historical Observations | 42 annual records |
+| Restructured Observations | 504 monthly records |
+| Monthly Variables | January – December |
+
+The original dataset was cleaned and transformed from a wide-format structure into a chronological monthly format for statistical analysis.
+
+---
+
+## 🔬 Methodology
+
+### 1. Data Cleaning and Preprocessing
+
+Historical rainfall data was imported and prepared for statistical analysis.
+
+The preprocessing workflow involved:
+
+- Importing rainfall records from Excel.
+- Removing unnecessary columns and structural rows.
+- Renaming monthly columns for consistency.
+- Converting rainfall observations into numerical formats.
+- Checking for missing values.
+- Restructuring the dataset for monthly analysis.
+
+### 2. Exploratory Data Analysis (EDA)
+
+Exploratory analysis was conducted to understand historical rainfall behaviour.
+
+This included:
+
+- Monthly rainfall time-series visualizations.
+- Examination of rainfall variability.
+- Comparison of monthly rainfall patterns.
+- Statistical visualizations using Matplotlib and Seaborn.
+
+### 3. Mann-Kendall Trend Analysis
+
+The Mann-Kendall test is a non-parametric statistical method used to identify monotonic trends in time-series data.
+
+It determines whether observations exhibit a statistically significant increasing or decreasing trend over time.
+
+The test was independently applied to rainfall observations for all 12 calendar months.
+
+**Hypotheses:**
+
+- **Null Hypothesis (H₀):** There is no monotonic trend in the rainfall observations.
+- **Alternative Hypothesis (H₁):** A monotonic trend exists in the rainfall observations.
+
+A significance level of 0.05 was adopted.
+
+### 4. Statistical Significance Assessment
+
+The p-values and standardized Z-statistics obtained from the Mann-Kendall test were used to evaluate the direction and statistical significance of monthly rainfall trends.
+
+**Decision Rule:**
+
+- p-value < 0.05: Statistically significant trend.
+- p-value ≥ 0.05: No statistically significant trend.
+
+---
+
+## 📈 Key Findings
+
+The Mann-Kendall analysis revealed statistically significant increasing rainfall trends in two months.
+
+| Month | P-value | Trend Interpretation |
+|---|---:|---|
+| September | 0.0112 | Significant Increasing Trend |
+| December | 0.000018 | Significant Increasing Trend |
+
+The remaining ten months did not exhibit statistically significant monotonic trends at the 5% significance level.
+
+**Major Observation:** September and December demonstrated statistically significant increasing rainfall trends in the historical Shiroro rainfall records.
+
+These findings provide insights into monthly rainfall variability and potential implications for agricultural planning and water resource management.
 
 ---
 
 ## 🛠️ Technical Stack
 
-- **Language**: Python
-- **Data Engineering**: Pandas, NumPy
-- **Statistical Analytics**: PyMannKendall
-- **Data Visualization**: Matplotlib, Seaborn
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Data Manipulation | Pandas, NumPy |
+| Statistical Analysis | PyMannKendall |
+| Data Visualization | Matplotlib, Seaborn |
+| Development Environment | Jupyter Notebook |
+| Data Source Format | Microsoft Excel |
 
 ---
 
-## 📈 Methodology & Pipeline
+## ⚙️ Installation and Usage
 
-### 1. Data Cleaning & Re-shaping
-Historical meteorological worksheets often contain unindexed headers and structural noise. The preprocessing pipeline:
-- Prunes isolated null structural blocks.
-- Maps short-character representations to explicit monthly properties (`jan` through `dec`).
-- Performs down-casting and data type coercion to float64 tensors for seamless matrix computations.
+### 1. Clone the Repository
 
-### 2. Monotonic Trend Evaluation
-The **Mann-Kendall (MK) Test** determines if a variable has a monotonic upward or downward trend over time:
-
----
-
-## ⚙️ Installation & Usage
-
-1. **Clone the repository**:
 ```bash
-   git clone [https://github.com/your-username/your-repo-name.git](https://github.com/your-username/your-repo-name.git)
-   cd your-repo-name
+git clone https://github.com/Algorithm09/shiroro-rainfall-trend-analysis.git
+
+cd shiroro-rainfall-trend-analysis
+```
+
+### 2. Install Dependencies
+
+```bash
+pip install pandas numpy matplotlib seaborn pymannkendall openpyxl jupyter
+```
+
+### 3. Launch Jupyter Notebook
+
+```bash
+jupyter notebook
+```
+
+### 4. Run the Analysis
+
+Open `Rainfall.ipynb` and execute the notebook cells sequentially.
+
+Ensure the rainfall dataset is available at the file path specified in the notebook.
+
+---
+
+## 🌍 Project Relevance
+
+Understanding historical rainfall trends is important for:
+
+- Agricultural planning and decision-making.
+- Climate variability assessment.
+- Water resource management.
+- Hydrological studies.
+- Rainfall monitoring and environmental analysis.
+- Climate-informed agricultural development.
+
+---
+
+## 👨‍💻 Author
+
+**Omofoma Matthew**
+
+Agricultural and Bio-Resources Engineering | Data Science | AI & Machine Learning
+
+GitHub: [Algorithm09](https://github.com/Algorithm09)
+
+---
+
+*This project was completed as part of an academic assignment to investigate historical rainfall patterns and statistically significant trends using Python-based data analysis.*
