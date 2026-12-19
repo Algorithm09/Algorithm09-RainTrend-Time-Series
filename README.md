@@ -173,7 +173,17 @@ Understanding historical rainfall trends is important for:
 - Climate-informed agricultural development.
 
 ---
+## 📊 Project Visualizations
 
+### Historical Rainfall Analysis
+![Rainfall Trend](images/Historical rainfall_trend.png)
+
+### Mann-Kendall Trend Results
+![Mann Kendall Results](images/monthly trend.png)
+
+### Monthly Rainfall Correlation
+![Correlation Heatmap](images/correlation heat map.png)
+---
 ## 👨‍💻 Author
 
 **Omofoma Matthew**
